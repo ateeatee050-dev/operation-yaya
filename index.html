@@ -1,0 +1,1407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f4f1ea">
+
+  <title>Yanela.exe</title>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap');
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --cream: #f5f2eb;
+      --paper: #fffdf8;
+      --sage: #6f806c;
+      --dark-sage: #4e604c;
+      --text: #293029;
+      --muted: #747b73;
+      --line: rgba(41,48,41,.11);
+      --yellow: #eadb9a;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--cream);
+      color: var(--text);
+      font-family: "DM Sans", sans-serif;
+      overflow-x: hidden;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ================= BACKGROUND ================= */
+
+    .background {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(90px);
+      opacity: .35;
+    }
+
+    .orb.one {
+      width: 320px;
+      height: 320px;
+      background: #dce6d8;
+      top: -100px;
+      right: -90px;
+    }
+
+    .orb.two {
+      width: 280px;
+      height: 280px;
+      background: #e9dfcc;
+      bottom: -100px;
+      left: -100px;
+    }
+
+    /* ================= GENERAL ================= */
+
+    .page {
+      width: min(900px, 100%);
+      margin: auto;
+      padding: 0 22px;
+    }
+
+    section {
+      padding: 75px 0;
+    }
+
+    h1, h2, h3 {
+      font-family: "Playfair Display", serif;
+      font-weight: 500;
+    }
+
+    .tiny {
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-size: 10px;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    /* ================= LANDING ================= */
+
+    #landing {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 25px;
+    }
+
+    .landing-content {
+      max-width: 620px;
+    }
+
+    .landing-content h1 {
+      font-size: clamp(60px, 17vw, 110px);
+      line-height: .9;
+      margin-bottom: 28px;
+    }
+
+    .landing-content .subtitle {
+      font-family: "Playfair Display", serif;
+      font-size: 23px;
+      margin-bottom: 18px;
+    }
+
+    .landing-content p {
+      max-width: 450px;
+      margin: auto;
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: 15px;
+    }
+
+    .enter-btn,
+    .main-btn {
+      border: none;
+      background: var(--sage);
+      color: white;
+      padding: 15px 26px;
+      border-radius: 50px;
+      margin-top: 32px;
+      transition: .3s ease;
+      font-size: 14px;
+    }
+
+    .enter-btn:hover,
+    .main-btn:hover {
+      background: var(--dark-sage);
+      transform: translateY(-3px);
+    }
+
+    /* ================= INTRO ================= */
+
+    .intro {
+      text-align: center;
+      padding-bottom: 40px;
+    }
+
+    .intro h2 {
+      font-size: clamp(40px, 9vw, 65px);
+      margin-bottom: 18px;
+    }
+
+    .intro p {
+      max-width: 560px;
+      margin: auto;
+      color: var(--muted);
+      line-height: 1.9;
+    }
+
+    /* ================= CARDS ================= */
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 13px;
+    }
+
+    .card {
+      border: 1px solid var(--line);
+      background: rgba(255,253,248,.76);
+      backdrop-filter: blur(10px);
+      padding: 25px 20px;
+      border-radius: 23px;
+      text-align: left;
+      min-height: 145px;
+      transition: .3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 40px rgba(0,0,0,.06);
+    }
+
+    .card-icon {
+      font-size: 24px;
+      margin-bottom: 17px;
+    }
+
+    .card h3 {
+      font-size: 20px;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* ================= CONTENT BOX ================= */
+
+    .content-box {
+      background: rgba(255,253,248,.78);
+      border: 1px solid var(--line);
+      border-radius: 27px;
+      padding: 35px 27px;
+      text-align: center;
+      backdrop-filter: blur(10px);
+    }
+
+    .content-box h2 {
+      font-size: 35px;
+      margin-bottom: 18px;
+    }
+
+    .content-box > p {
+      color: var(--muted);
+      line-height: 1.9;
+      font-size: 14px;
+      max-width: 600px;
+      margin: auto;
+    }
+
+    /* ================= AGRICULTURE ================= */
+
+    .farm-card {
+      margin-top: 27px;
+      background: #eef1e9;
+      border-radius: 20px;
+      padding: 25px;
+      text-align: left;
+    }
+
+    .farm-card h3 {
+      font-size: 22px;
+      margin-bottom: 12px;
+    }
+
+    .farm-card p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .farm-stat {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+      margin-top: 20px;
+    }
+
+    .stat {
+      background: rgba(255,255,255,.65);
+      padding: 15px 8px;
+      border-radius: 15px;
+      text-align: center;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 18px;
+    }
+
+    .stat small {
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    /* ================= KFC ================= */
+
+    .timeline {
+      margin-top: 25px;
+      text-align: left;
+    }
+
+    .timeline-item {
+      border-left: 2px solid #d5ddcf;
+      padding: 4px 0 28px 20px;
+      margin-left: 8px;
+    }
+
+    .timeline-item:last-child {
+      padding-bottom: 0;
+    }
+
+    .timeline-item h3 {
+      font-size: 21px;
+      margin-bottom: 7px;
+    }
+
+    .timeline-item p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    /* ================= CHRIST ================= */
+
+    .faith-box {
+      background: #edf1e9;
+      border-radius: 22px;
+      padding: 30px 23px;
+      margin-top: 25px;
+    }
+
+    .verse {
+      font-family: "Playfair Display", serif;
+      font-size: 22px;
+      line-height: 1.6;
+      margin-bottom: 15px;
+    }
+
+    .reference {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    /* ================= ANIMALS ================= */
+
+    .animals {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 25px;
+    }
+
+    .animal {
+      border: 1px solid var(--line);
+      background: var(--paper);
+      border-radius: 18px;
+      padding: 20px 8px;
+      transition: .25s;
+    }
+
+    .animal:hover {
+      transform: translateY(-4px) rotate(-1deg);
+    }
+
+    .animal span {
+      font-size: 35px;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .animal small {
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    /* ================= READ WHEN ================= */
+
+    .read-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 25px;
+    }
+
+    .letter {
+      border: 1px solid var(--line);
+      background: var(--paper);
+      border-radius: 19px;
+      padding: 23px 17px;
+      text-align: left;
+      transition: .25s;
+    }
+
+    .letter:hover {
+      transform: translateY(-3px);
+    }
+
+    .letter span {
+      font-size: 21px;
+    }
+
+    .letter h3 {
+      margin-top: 13px;
+      font-size: 17px;
+    }
+
+    /* ================= RANDOM BUTTON ================= */
+
+    .random-message {
+      font-family: "Playfair Display", serif;
+      font-size: 24px;
+      line-height: 1.5;
+      margin: 25px auto;
+      max-width: 600px;
+    }
+
+    /* ================= FINAL ================= */
+
+    footer {
+      text-align: center;
+      padding: 90px 20px 45px;
+    }
+
+    footer h2 {
+      font-size: 42px;
+      margin-bottom: 20px;
+    }
+
+    footer p {
+      color: var(--muted);
+      line-height: 1.9;
+      max-width: 470px;
+      margin: auto;
+      font-size: 14px;
+    }
+
+    .pholas {
+      margin-top: 35px;
+      font-family: "Playfair Display", serif;
+      font-size: 30px;
+      color: var(--dark-sage);
+    }
+
+    .tiny-footer {
+      margin-top: 45px;
+      color: #9a9e98;
+      font-size: 10px;
+      letter-spacing: 2px;
+    }
+
+    /* ================= MODAL ================= */
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(25,30,25,.42);
+      backdrop-filter: blur(9px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      z-index: 50;
+    }
+
+    .modal-box {
+      background: var(--paper);
+      width: min(520px, 100%);
+      border-radius: 28px;
+      padding: 38px 27px;
+      position: relative;
+      text-align: center;
+      animation: modalIn .3s ease;
+    }
+
+    @keyframes modalIn {
+      from {
+        opacity: 0;
+        transform: translateY(15px) scale(.97);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .close {
+      position: absolute;
+      top: 14px;
+      right: 17px;
+      border: none;
+      background: none;
+      font-size: 25px;
+      color: var(--muted);
+    }
+
+    .modal-box h2 {
+      font-size: 32px;
+      margin-bottom: 20px;
+    }
+
+    .modal-box p {
+      white-space: pre-line;
+      color: var(--muted);
+      line-height: 1.9;
+      font-size: 14px;
+    }
+
+    /* ================= MOBILE ================= */
+
+    @media (max-width: 560px) {
+
+      section {
+        padding: 60px 0;
+      }
+
+      .cards,
+      .read-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .farm-stat {
+        grid-template-columns: 1fr;
+      }
+
+      .animals {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .content-box {
+        padding: 30px 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="background">
+    <div class="orb one"></div>
+    <div class="orb two"></div>
+  </div>
+
+
+  <!-- ================= LANDING ================= -->
+
+  <section id="landing">
+
+    <div class="landing-content">
+
+      <div class="tiny">A completely unnecessary website</div>
+
+      <h1>Yanela.</h1>
+
+      <div class="subtitle">
+        Yes. You.
+      </div>
+
+      <p>
+        Before you ask...
+        <br><br>
+        <strong>Pholas.</strong>
+        😂
+        <br><br>
+        I made you a website.
+        Don't make it weird.
+      </p>
+
+      <button class="enter-btn" onclick="enterSite()">
+        Enter at your own risk →
+      </button>
+
+    </div>
+
+  </section>
+
+
+  <!-- ================= MAIN ================= -->
+
+  <main id="main" class="hidden">
+
+    <div class="page">
+
+      <!-- INTRO -->
+
+      <section class="intro">
+
+        <div class="tiny">Yanela Archives™</div>
+
+        <h2>A little place for you.</h2>
+
+        <p>
+          A completely unnecessary digital archive documenting
+          your existence, your questionable sense of humour,
+          your agricultural adventures and your ability to somehow
+          survive school.
+        </p>
+
+      </section>
+
+
+      <!-- DAILY MOOD -->
+
+      <section>
+
+        <div class="cards">
+
+          <button class="card" onclick="message('school')">
+            <div class="card-icon">📚</div>
+            <h3>School is cooking me</h3>
+            <p>For when Agricultural Science decides to humble you.</p>
+          </button>
+
+          <button class="card" onclick="message('tired')">
+            <div class="card-icon">😮‍💨</div>
+            <h3>I'm tired</h3>
+            <p>Because apparently humans require rest.</p>
+          </button>
+
+          <button class="card" onclick="message('laugh')">
+            <div class="card-icon">😂</div>
+            <h3>I need a laugh</h3>
+            <p>Emergency nonsense department.</p>
+          </button>
+
+          <button class="card" onclick="message('peace')">
+            <div class="card-icon">🌿</div>
+            <h3>I need peace</h3>
+            <p>You know what to do.</p>
+          </button>
+
+          <button class="card" onclick="message('faith')">
+            <div class="card-icon">✝️</div>
+            <h3>I need a reminder</h3>
+            <p>For when life gets a little loud.</p>
+          </button>
+
+          <button class="card" onclick="message('random')">
+            <div class="card-icon">🎲</div>
+            <h3>Press this</h3>
+            <p>I don't know what it'll say either.</p>
+          </button>
+
+        </div>
+
+      </section>
+
+
+      <!-- AGRICULTURAL SCIENCE -->
+
+      <section>
+
+        <div class="content-box">
+
+          <div class="tiny">Department of Yanela Studies</div>
+
+          <h2>🌱 Agricultural Science Survival Centre</h2>
+
+          <p>
+            Current mission: survive farms, practicals,
+            assignments and whatever else they decide to throw at you.
+          </p>
+
+          <div class="farm-card">
+
+            <h3>Official field advice:</h3>
+
+            <p>
+              If the practical gets stressful,
+              remember the oldest agricultural principle known to mankind:
+            </p>
+
+            <br>
+
+            <p style="font-family:'Playfair Display',serif;font-size:24px;">
+              Pholas.
+            </p>
+
+            <div class="farm-stat">
+
+              <div class="stat">
+                <strong>37%</strong>
+                <small>actual understanding</small>
+              </div>
+
+              <div class="stat">
+                <strong>42%</strong>
+                <small>figuring it out</small>
+              </div>
+
+              <div class="stat">
+                <strong>21%</strong>
+                <small>Pholas</small>
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- KFC / MEMORIES -->
+
+      <section>
+
+        <div class="content-box">
+
+          <div class="tiny">historical records</div>
+
+          <h2>🍦 The KFC Archives</h2>
+
+          <p>
+            Evidence has been recovered from the archives.
+            The following events are considered historically significant.
+          </p>
+
+          <div class="timeline">
+
+            <div class="timeline-item">
+
+              <h3>KFC Ice Cream Era</h3>
+
+              <p>
+                Two people. One KFC.
+                Questionable conversations.
+                Ice cream.
+                Somehow this became a memory.
+              </p>
+
+            </div>
+
+            <div class="timeline-item">
+
+              <h3>The December Calls</h3>
+
+              <p>
+                Average call duration: approximately 4 business hours.
+                Productivity: questionable.
+                Topics discussed: classified.
+                Hanging up: apparently impossible.
+              </p>
+
+            </div>
+
+            <div class="timeline-item">
+
+              <h3>Current Era</h3>
+
+              <p>
+                One person is at school.
+                One person is somewhere else.
+                Agricultural Science is involved.
+                The nonsense continues.
+              </p>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- ANIMALS -->
+
+      <section>
+
+        <div class="content-box">
+
+          <div class="tiny">official animal department</div>
+
+          <h2>🐾 Animal Appreciation Centre</h2>
+
+          <p>
+            Because apparently loving animals is a personality trait.
+            Click one.
+          </p>
+
+          <div class="animals">
+
+            <button class="animal" onclick="animal('dog')">
+              <span>🐶</span>
+              <small>Dog</small>
+            </button>
+
+            <button class="animal" onclick="animal('cat')">
+              <span>🐱</span>
+              <small>Cat</small>
+            </button>
+
+            <button class="animal" onclick="animal('cow')">
+              <span>🐄</span>
+              <small>Cow</small>
+            </button>
+
+            <button class="animal" onclick="animal('chicken')">
+              <span>🐔</span>
+              <small>Chicken</small>
+            </button>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- CHRIST -->
+
+      <section>
+
+        <div class="content-box">
+
+          <div class="tiny">okay, one serious section</div>
+
+          <h2>✝️ God > Everything</h2>
+
+          <p>
+            I don't know exactly what this season looks like for you,
+            but I hope you never forget who's walking through it with you.
+          </p>
+
+          <div class="faith-box">
+
+            <div class="verse">
+              “Be strong and courageous. Do not be afraid;
+              do not be discouraged, for the Lord your God
+              will be with you wherever you go.”
+            </div>
+
+            <div class="reference">
+              Joshua 1:9
+            </div>
+
+          </div>
+
+          <button class="main-btn" onclick="prayer()">
+            A little prayer →
+          </button>
+
+        </div>
+
+      </section>
+
+
+      <!-- READ WHEN -->
+
+      <section>
+
+        <div class="content-box">
+
+          <div class="tiny">open responsibly</div>
+
+          <h2>Read when...</h2>
+
+          <div class="read-grid">
+
+            <button class="letter" onclick="letter('stress')">
+              <span>✉️</span>
+              <h3>School is stressing you</h3>
+            </button>
+
+            <button class="letter" onclick="letter('home')">
+              <span>✉️</span>
+              <h3>You miss home</h3>
+            </button>
+
+            <button class="letter" onclick="letter('doubt')">
+              <span>✉️</span>
+              <h3>You doubt yourself</h3>
+            </button>
+
+            <button class="letter" onclick="letter('laugh')">
+              <span>✉️</span>
+              <h3>You need nonsense</h3>
+            </button>
+
+            <button class="letter" onclick="letter('forgotten')">
+              <span>✉️</span>
+              <h3>You feel forgotten</h3>
+            </button>
+
+            <button class="letter" onclick="letter('pholas')">
+              <span>✉️</span>
+              <h3>You need to Pholas</h3>
+            </button>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- RANDOM -->
+
+      <section>
+
+        <div class="content-box">
+
+          <div class="tiny">scientifically unnecessary</div>
+
+          <h2>Random Yanela Generator</h2>
+
+          <p>
+            Press the button and receive an observation of questionable
+            scientific accuracy.
+          </p>
+
+          <div id="randomText" class="random-message">
+            Ready?
+          </div>
+
+          <button class="main-btn" onclick="randomYanela()">
+            Generate nonsense
+          </button>
+
+        </div>
+
+      </section>
+
+
+      <!-- FINAL -->
+
+      <footer>
+
+        <h2>Before you go...</h2>
+
+        <p>
+          Take care of yourself.
+          Drink some water.
+          Get some rest.
+          Don't let school convince you that you have to
+          have everything figured out.
+        </p>
+
+        <br>
+
+        <p>
+          And if Agricultural Science becomes too much...
+        </p>
+
+        <div class="pholas">
+          Pholas.
+        </div>
+
+        <div class="tiny-footer">
+          YANELA ARCHIVES™ • EST. SOME RANDOM DAY
+        </div>
+
+      </footer>
+
+    </div>
+
+  </main>
+
+
+  <!-- ================= MODAL ================= -->
+
+  <div id="modal" class="modal hidden">
+
+    <div class="modal-box">
+
+      <button class="close" onclick="closeModal()">×</button>
+
+      <h2 id="modalTitle"></h2>
+
+      <p id="modalText"></p>
+
+      <button
+        id="modalButton"
+        class="main-btn hidden"
+        onclick="randomYanela()">
+        Another one 😂
+      </button>
+
+    </div>
+
+  </div>
+
+
+  <script>
+
+    /* ================= ENTER ================= */
+
+    function enterSite() {
+
+      document.getElementById("landing").classList.add("hidden");
+
+      const main = document.getElementById("main");
+
+      main.classList.remove("hidden");
+
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+
+    }
+
+
+    /* ================= MODAL ================= */
+
+    function openModal(title, text, button = false) {
+
+      document.getElementById("modalTitle").innerText = title;
+
+      document.getElementById("modalText").innerText = text;
+
+      if (button) {
+        document.getElementById("modalButton")
+          .classList.remove("hidden");
+      } else {
+        document.getElementById("modalButton")
+          .classList.add("hidden");
+      }
+
+      document.getElementById("modal")
+        .classList.remove("hidden");
+
+    }
+
+
+    function closeModal() {
+
+      document.getElementById("modal")
+        .classList.add("hidden");
+
+    }
+
+
+    document.getElementById("modal")
+      .addEventListener("click", function(e) {
+
+        if (e.target === this) {
+          closeModal();
+        }
+
+      });
+
+
+    /* ================= FEELINGS ================= */
+
+    function message(type) {
+
+      if (type === "school") {
+
+        openModal(
+          "Pholas, Agricultural Scientist.",
+          `You don't have to conquer the entire syllabus tonight.
+
+One practical.
+One assignment.
+One test.
+
+Then breathe.
+
+And if all else fails...
+
+Pholas. 🌱`
+        );
+
+      }
+
+      if (type === "tired") {
+
+        openModal(
+          "You know what humans need?",
+          `Sleep.
+
+Wild concept.
+
+You don't need to earn the right to rest.
+
+Go recharge.`
+        );
+
+      }
+
+      if (type === "laugh") {
+
+        openModal(
+          "Emergency nonsense department.",
+          `BREAKING NEWS:
+
+Yanela has been advised to Pholas immediately.
+
+Experts say this could improve absolutely nothing,
+but it might make her laugh.
+
+More at 7. 😂`
+        );
+
+      }
+
+      if (type === "peace") {
+
+        openModal(
+          "Breathe.",
+          `Drop your shoulders.
+
+Unclench your jaw.
+
+Put your phone down for a second.
+
+Take a breath.
+
+You don't have to carry tomorrow today.
+
+Pholas. 🌿`
+        );
+
+      }
+
+      if (type === "faith") {
+
+        openModal(
+          "A reminder.",
+          `Whatever this season looks like,
+
+God is still God.
+
+You don't have to understand everything
+to trust that you're not walking through it alone.
+
+Joshua 1:9.
+
+Now go be great.`
+        );
+
+      }
+
+      if (type === "random") {
+
+        randomYanela();
+
+      }
+
+    }
+
+
+    /* ================= RANDOM YANELA ================= */
+
+    const randomMessages = [
+
+      "Yanela has officially been classified as 73% funny and 27% suspicious.",
+
+      "Scientists have confirmed that KFC ice cream tastes better when accompanied by nonsense.",
+
+      "There is a 98% chance Yanela is currently avoiding something she should be doing.",
+
+      "Agricultural Science update: the crops are doing fine. The student? Unclear.",
+
+      "Researchers have discovered that saying 'Pholas' solves exactly zero problems but remains highly effective.",
+
+      "Yanela's ability to make people laugh has been declared mildly dangerous.",
+
+      "Today's reminder: you're actually doing alright. Don't let one bad day lie to you.",
+
+      "If you're reading this instead of studying... I saw nothing.",
+
+      "Four-hour calls were actually just two people refusing to say goodbye.",
+
+      "Official diagnosis: you need to Pholas."
+    ];
+
+
+    function randomYanela() {
+
+      const index =
+        Math.floor(Math.random() * randomMessages.length);
+
+      openModal(
+        "Scientific Observation™",
+        randomMessages[index]
+      );
+
+    }
+
+
+    /* ================= ANIMALS ================= */
+
+    function animal(type) {
+
+      const animals = {
+
+        dog: [
+          "Dog approved. You may continue.",
+          "The dog says Pholas.",
+          "This dog has better emotional intelligence than most people."
+        ],
+
+        cat: [
+          "The cat doesn't care. Respectfully.",
+          "Cat has decided you should take a nap.",
+          "The cat has judged your life choices."
+        ],
+
+        cow: [
+          "Moo.",
+          "Agricultural Science has entered the chat.",
+          "The cow says your practical will be fine. Probably."
+        ],
+
+        chicken: [
+          "Chicken says lock in.",
+          "No thoughts. Just vibes.",
+          "The chicken has absolutely no idea what's going on."
+        ]
+
+      };
+
+      const options = animals[type];
+
+      const text =
+        options[Math.floor(Math.random() * options.length)];
+
+      openModal("Animal Department 🐾", text);
+
+    }
+
+
+    /* ================= PRAYER ================= */
+
+    function prayer() {
+
+      openModal(
+        "A little prayer.",
+        `Father,
+
+Please watch over her while she's away.
+
+Give her wisdom when she's studying,
+peace when she's overwhelmed,
+strength when she's tired,
+and joy in the little things.
+
+Remind her that she doesn't have to be perfect.
+
+Help her trust You with what she cannot control.
+
+Amen.`
+      );
+
+    }
+
+
+    /* ================= LETTERS ================= */
+
+    const letters = {
+
+      stress: {
+        title: "For when school is stressing you.",
+        text: `Hey.
+
+Before you start convincing yourself that everything has to be done right now...
+
+Pholas.
+
+Seriously.
+
+You're allowed to take things one step at a time.
+
+One difficult practical doesn't define you.
+
+One bad mark doesn't define you.
+
+And one stressful week definitely doesn't define you.
+
+You've got this. 🌱`
+      },
+
+      home: {
+        title: "For when you miss home.",
+        text: `Being away can make the little things feel bigger.
+
+The familiar places.
+The familiar people.
+The random conversations.
+
+It's okay to miss home.
+
+It just means it matters to you.
+
+And you'll be back before you know it.`
+      },
+
+      doubt: {
+        title: "For when you doubt yourself.",
+        text: `Don't let one bad day become a story about who you are.
+
+You're learning.
+
+You're growing.
+
+You're figuring things out.
+
+You don't need to have everything together.
+
+Give yourself some grace.`
+      },
+
+      laugh: {
+        title: "For when you need nonsense.",
+        text: `Remember those four-hour calls?
+
+Yeah.
+
+Four hours.
+
+There was absolutely no reason for them to last that long.
+
+Yet somehow...
+
+we did it.
+
+Anyway, that's all I have to say. 😂`
+      },
+
+      forgotten: {
+        title: "For when you feel forgotten.",
+        text: `Distance doesn't erase a bond.
+
+People can be busy.
+Life can get hectic.
+School can consume your entire existence.
+
+None of that means you matter less.
+
+You're still you.
+
+And you're still appreciated.`
+      },
+
+      pholas: {
+        title: "For when you need to Pholas.",
+        text: `This is probably the most important page on the entire website.
+
+Whatever is happening:
+
+Pholas.
+
+Don't ask questions.
+
+Just Pholas.
+
+Thank you.`
+      }
+
+    };
+
+
+    function letter(type) {
+
+      openModal(
+        letters[type].title,
+        letters[type].text
+      );
+
+    }
+
+
+    /* ================= SECRET ================= */
+
+    let secretClicks = 0;
+
+    document.querySelector(".pholas")
+      .addEventListener("click", function() {
+
+        secretClicks++;
+
+        if (secretClicks === 5) {
+
+          openModal(
+            "Okay... you found something.",
+            `You clicked Pholas five times.
+
+I genuinely don't know why you did that.
+
+But congratulations.
+
+You have unlocked absolutely nothing.
+
+😂
+
+Pholas.`
+          );
+
+          secretClicks = 0;
+
+        }
+
+      });
+
+
+    /* ================= ESCAPE ================= */
+
+    document.addEventListener("keydown", function(e) {
+
+      if (e.key === "Escape") {
+        closeModal();
+      }
+
+    });
+
+  </script>
+
+</body>
+</html>
